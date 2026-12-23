@@ -1,6 +1,5 @@
 @echo off
 setlocal EnableExtensions
-chcp 65001 >nul
 title Gemini Quota Guard (127.0.0.1:18890)
 set "PYTHONUTF8=1"
 set "GUARD_DIR=%~dp0"
@@ -17,6 +16,11 @@ if not exist "%GUARD_DIR%\config.json" (
     )
 )
 
+if exist "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" (
+    "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" "%GUARD_DIR%\guard_proxy.py"
+    goto :done
+)
+
 where python >nul 2>&1
 if not errorlevel 1 (
     python "%GUARD_DIR%\guard_proxy.py"
@@ -29,7 +33,7 @@ if not errorlevel 1 (
     goto :done
 )
 
-echo [ERROR] Python 3 not found on PATH. Please install Python 3.10+ and retry.
+echo [ERROR] Python 3 not found. Please install Python 3.10+ and retry.
 pause
 exit /b 1
 

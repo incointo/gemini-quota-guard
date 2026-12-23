@@ -37,8 +37,21 @@ Gemini Quota Guard (guard_proxy.py)
    .\install.ps1 -CreateShortcut
    ```
 
-   脚本会将程序复制到 `%LOCALAPPDATA%\GeminiQuotaGuard`，首次安装自动生成 `config.json`（不覆盖已有配置），并可选在桌面创建「启动 Zotero 翻译服务.lnk」。
+   脚本会将程序复制到 `%LOCALAPPDATA%\GeminiQuotaGuard`，首次安装自动生成 `config.json`（不覆盖已有配置），并可选在桌面创建「启动 Zotero 翻译服务.lnk」（默认通过 `wscript.exe` 调用 `Start-Zotero-Translate-Silent.vbs` 后台静默启动，无黑框、无任务栏图标）。
 3. 若不使用 OpenCode 的 `opencode.jsonc`，请在运行前设置环境变量 `GEMINI_API_KEY`。
+
+### 日常启停（后台静默模式）
+
+- **静默启动**：双击桌面快捷方式「启动 Zotero 翻译服务」或 `%LOCALAPPDATA%\GeminiQuotaGuard\Start-Zotero-Translate-Silent.vbs`。
+  - 自动在后台无窗口拉起 `guard_proxy.py`（`127.0.0.1:18890`）与 `zotero-pdf2zh` Server（`127.0.0.1:8890`，自动传递 `--update-mode=off` 跳过交互更新提示）。
+  - 启动日志写入 `%LOCALAPPDATA%\GeminiQuotaGuard\launcher.log`，代理日志写入 `guard.log`，`pdf2zh` 服务端日志写入 `pdf2zh-server.log`。
+- **停止服务**：在 PowerShell 运行：
+
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\GeminiQuotaGuard\Stop-Zotero-Translate.ps1"
+  ```
+
+- **前台调试**：如需查看实时输出窗口，可直接运行 `Start-Zotero-Translate.cmd` 或 `Start-Guard.cmd`。
 
 ## 接入 Zotero PDF2zh (`pdf2zh_next`)
 

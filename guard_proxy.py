@@ -74,11 +74,12 @@ def log_line(msg: str) -> None:
                 fh.write(line)
         except OSError:
             pass
-        try:
-            sys.stdout.write(line)
-            sys.stdout.flush()
-        except OSError:
-            pass
+        if sys.stdout is not None:
+            try:
+                sys.stdout.write(line)
+                sys.stdout.flush()
+            except (OSError, AttributeError):
+                pass
 
 
 def strip_jsonc_comments(text: str) -> str:

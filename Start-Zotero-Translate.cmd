@@ -6,6 +6,7 @@ if not exist "%GUARD_DIR%\Start-Guard.cmd" set "GUARD_DIR=%~dp0"
 if "%GUARD_DIR:~-1%"=="\" set "GUARD_DIR=%GUARD_DIR:~0,-1%"
 
 if not defined ZOTERO_PDF2ZH_SERVER_DIR set "ZOTERO_PDF2ZH_SERVER_DIR=%USERPROFILE%\zotero-pdf2zh\server"
+if not defined UV_DEFAULT_INDEX set "UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple"
 set "SERVER_DIR=%ZOTERO_PDF2ZH_SERVER_DIR%"
 
 powershell -NoProfile -Command "try { $r = Invoke-RestMethod 'http://127.0.0.1:18890/health' -TimeoutSec 2; if ($r.status -eq 'ok') { exit 0 } else { exit 1 } } catch { exit 1 }"

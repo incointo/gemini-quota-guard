@@ -1,0 +1,37 @@
+{
+  "host": "127.0.0.1",
+  "port": 18890,
+  "local_api_key": "local-gemini-guard",
+  "opencode_config_path": "%USERPROFILE%\\.config\\opencode\\opencode.jsonc",
+  "balance_dir": "%LOCALAPPDATA%\\OpenCode\\GeminiBalance",
+  "upstream_base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "default_model": "gemini-4-helium",
+  "stop_threshold_jpy": 150.0,
+  "alert_threshold_jpy": 300.0,
+  "daily_cap_jpy": null,
+  "heartbeat_max_age_sec": 90,
+  "fail_closed_when_edge_offline": true,
+  "snapshot_stale_sec": 300,
+  "refresh_cooldown_sec": 75,
+  "billing_lag_window_sec": 1800,
+  "usd_to_jpy": 160.0,
+  "pricing_usd_per_1m": {
+    "gemini-4-helium": {
+      "input": 1.50,
+      "cached_input": 0.075,
+      "output": 7.50
+    },
+    "gemini-helium": {
+      "input": 1.50,
+      "cached_input": 0.075,
+      "output": 7.50
+    },
+    "default": {
+      "input": 1.50,
+      "cached_input": 0.075,
+      "output": 7.50
+    }
+  },
+  "override_reasoning_effort": "none",
+  "request_timeout_sec": 180
+}

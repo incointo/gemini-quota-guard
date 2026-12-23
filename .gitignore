@@ -1,0 +1,20 @@
+# Local config and runtime state
+config.json
+ledger.json
+ledger.json.tmp
+guard.log
+.env
+.env.*
+state.json
+request-*.json
+request-*.json.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
